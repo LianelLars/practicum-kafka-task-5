@@ -1,0 +1,50 @@
+{
+  "title": "Kafka Connect (Practice 5)",
+  "uid": "practice5-connect",
+  "timezone": "browser",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Kafka Connect Exporter UP",
+      "targets": [
+        {
+          "expr": "up{job=\"kafka-connect\"}",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "values": false
+        },
+        "colorMode": "value"
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "type": "graph",
+      "title": "Scrape Duration (kafka-connect)",
+      "targets": [
+        {
+          "expr": "scrape_duration_seconds{job=\"kafka-connect\"}",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "h": 8,
+        "w": 16,
+        "x": 8,
+        "y": 0
+      }
+    }
+  ],
+  "schemaVersion": 38,
+  "version": 1
+}

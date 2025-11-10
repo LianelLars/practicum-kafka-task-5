@@ -1,0 +1,26 @@
+---
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+rules:
+  - pattern: "kafka.connect<type=connector-task-metrics, connector=(.+), task=(\\d+)><>running-task-count"
+    name: "kafka_connect_running_task_count"
+    labels:
+      connector: "$1"
+      task: "$2"
+    type: GAUGE
+
+  - pattern: "kafka.connect<type=connector-task-metrics, connector=(.+), task=(\\d+)><>total-records-produced"
+    name: "kafka_connect_task_records_produced_total"
+    labels:
+      connector: "$1"
+      task: "$2"
+    type: COUNTER
+
+  - pattern: "kafka.connect<type=connect-worker-metrics><>connector-count"
+    name: "kafka_connect_connector_count"
+    type: GAUGE
+
+  - pattern: ".*"
+    name: "jmx_misc"
+    type: GAUGE
+    help: "Other JMX metrics"
